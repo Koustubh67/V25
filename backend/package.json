@@ -1,0 +1,26 @@
+{
+  "name": "lofomatix-backend",
+  "description": "Realtime Database rules, rules tests, content tools and live-score tools for Lofomatix (no server code)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "rules": "node rules/build.mjs",
+    "rules:check": "node rules/build.mjs --check",
+    "test": "node rules/build.mjs --check && node --test test/live/*.test.mjs && firebase emulators:exec --only database --project demo-lofomatix \"node --test test/*.test.mjs\"",
+    "test:only": "node --test test/*.test.mjs",
+    "seed:check": "node tools/seed.mjs --dry-run",
+    "seed": "node tools/seed.mjs --production",
+    "seed:emulator": "node tools/seed.mjs --emulator",
+    "test:live": "node --test test/live/*.test.mjs",
+    "scorer": "node tools/scorer.mjs",
+    "scorer:emulator": "node tools/scorer.mjs --emulator",
+    "live-feed": "node tools/live-feed.mjs"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "6.0.0",
+    "firebase": "13.4.0"
+  }
+}

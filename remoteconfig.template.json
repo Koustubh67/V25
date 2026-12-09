@@ -1,0 +1,14 @@
+{
+  "parameters": {
+    "Page": {
+      "defaultValue": { "value": "false" },
+      "valueType": "BOOLEAN",
+      "description": "Launch announcement page (PLAN.md §P.22). true = every player, in every country, sees the page once after launch. Use the default value only: no country conditions. Keep true while Apple reviews a build that has it, and mention it in the review notes."
+    },
+    "id": {
+      "defaultValue": { "value": "Page" },
+      "valueType": "STRING",
+      "description": "Launch announcement page ID. Each player sees a page once; change this ID to show a new page."
+    }
+  }
+}

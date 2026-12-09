@@ -1,0 +1,324 @@
+{
+ "shots": [
+  "home",
+  "feature-2",
+  "feature-3",
+  "feature-4",
+  "feature-5",
+  "feature-6"
+ ],
+ "locales": {
+  "ar-SA": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ca": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "cs": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "da": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "de-DE": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "el": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "en-AU": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "en-CA": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "en-GB": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "en-US": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "es-ES": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "es-MX": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "fi": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "fr-CA": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "fr-FR": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "he": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "hi": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "hr": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "hu": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "id": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "it": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ja": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ko": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ms": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "nl-NL": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "no": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "pl": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "pt-BR": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "pt-PT": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ro": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "ru": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "sk": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "sv": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "th": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "tr": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "uk": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "vi": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "zh-Hans": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ],
+  "zh-Hant": [
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>",
+   "<line 1>\n<line 2>"
+  ]
+ }
+}

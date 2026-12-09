@@ -1,0 +1,88 @@
+import XCTest
+
+/// App Store captures on demo data. Runs only when SCREENSHOT_DIR is set
+/// (`SCREENSHOT_DIR=$PWD/docs/app-store/raw xcodebuild test -only-testing:NovaglobeUITests/StoreShotsUITests`).
+final class StoreShotsUITests: XCTestCase {
+    private var dir: URL!
+
+    override func setUpWithError() throws {
+        continueAfterFailure = false
+        guard let path = ProcessInfo.processInfo.environment["SCREENSHOT_DIR"] else {
+            throw XCTSkip("SCREENSHOT_DIR not set")
+        }
+        dir = URL(fileURLWithPath: path)
+    }
+
+    private func launch(_ extra: [String] = []) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing", "-resetData", "-skipOnboarding"] + extra
+        app.launch()
+        XCTAssertTrue(app.buttons["home.add"].waitForExistence(timeout: 8))
+        sleep(2)
+        return app
+    }
+
+    private func capture(_ app: XCUIApplication, _ name: String) {
+        try? app.screenshot().pngRepresentation.write(to: dir.appendingPathComponent("\(name).png"))
+    }
+
+    private func wait(for element: XCUIElement, label: String, timeout: TimeInterval) {
+        let done = NSPredicate(format: "label == %@", label)
+        let expectation = XCTNSPredicateExpectation(predicate: done, object: element)
+        XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: timeout), .completed, "waiting for \(label)")
+    }
+
+    func testStoreShots() {
+        let app = launch(["-demoData"])
+        capture(app, "home")
+
+        app.buttons["home.replay"].tap()
+        let year = app.staticTexts["replay.year"]
+        XCTAssertTrue(year.waitForExistence(timeout: 4))
+        wait(for: year, label: "2022", timeout: 40)
+        sleep(1)
+        capture(app, "replay")
+        app.buttons["replay.close"].tap()
+
+        app.buttons["home.list"].tap()
+        XCTAssertTrue(app.buttons["list.done"].waitForExistence(timeout: 4))
+        app.descendants(matching: .any)["list.onlyMine"].firstMatch.tap()
+        sleep(1)
+        capture(app, "list")
+        app.buttons["list.done"].tap()
+
+        app.buttons["home.share"].tap()
+        XCTAssertTrue(app.buttons["share.send"].waitForExistence(timeout: 6))
+        sleep(2)
+        capture(app, "share")
+        app.buttons["Done"].tap()
+
+    }
+
+    func testAddTripShot() {
+        let app = launch(["-demoData"])
+        app.buttons["home.add"].tap()
+        app.buttons["add.country"].tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 4))
+        search.tap()
+        search.typeText("Peru")
+        app.buttons["choose.PER"].tap()
+        let city = app.textFields["add.city"]
+        XCTAssertTrue(city.waitForExistence(timeout: 4))
+        sleep(2)
+        city.tap()
+        city.typeText("Cusco")
+        XCTAssertTrue(app.navigationBars["Add a trip"].waitForExistence(timeout: 3), "search closed, form title visible")
+        sleep(2)
+        capture(app, "add-trip")
+    }
+
+    func testTapToPinShot() {
+        let app = launch(["-demoData"])
+        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.36)).tap()
+        XCTAssertTrue(app.buttons["mark.confirm"].firstMatch.waitForExistence(timeout: 4))
+        sleep(1)
+        capture(app, "tap-to-pin")
+    }
+}

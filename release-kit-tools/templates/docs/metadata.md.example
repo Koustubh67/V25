@@ -1,0 +1,126 @@
+# NeVa Space: App Store metadata
+
+Paste into App Store Connect → App Information and version 1.0. The character count is in brackets.
+
+| Field | Value |
+|---|---|
+| Name (30) | NeVa Space [10] |
+| Subtitle (30) | Your travels on a 3D globe [26] (en-GB only; other locales empty) |
+| Category | Travel (secondary: Lifestyle) |
+| Price | Free (contains ads) |
+| Age rating | 4+ |
+| Privacy Policy URL | https://nevaspacestudio.info/privacy/ |
+| Support URL | https://nevaspacestudio.info/support/ |
+| Marketing URL | https://nevaspacestudio.info/ |
+| Copyright | 2026 NeVa Space |
+
+**Keywords (100)** [95]
+
+```
+travel map,countries visited,world,scratch,tracker,trip log,globe,passport,been,holiday,journey
+```
+
+**Promotional text (170)** [130]
+
+```
+A 3D globe that fills in with every country you've visited. Tap to pin, add the year, then watch Replay turn through your travels.
+```
+
+**Description** [744 of 4000]
+
+```
+NeVa Space is your own 3D globe that fills in with every country you've been to, drawn like a 1930s travel poster.
+
+Spin the globe, tap a country you've visited and it's inked in. Give your trips a year and Replay turns the globe through your travels, year by year.
+
+• Pin countries and territories with a tap, or search the list
+• Add trips with a date, city, notes and up to 6 photos
+• Replay your travels in order, year by year
+• See how many countries you've visited and your share of the world
+• Share your globe as a poster image
+• Home Screen and Lock Screen widgets
+• Choose your poster inks, light or dark
+• Export and import your pins
+
+No account and no location access. Your pins, trips and photos stay on your iPhone. Free with ads.
+```
+
+**What's New (1.0)**
+
+```
+First release.
+```
+
+## App Review notes
+
+Same text as `asc/app_review_information_notes.txt`:
+
+```
+1. HOW TO SEE THE APP'S CORE FEATURE IN 1 MINUTE
+
+No account, sign-in, location access or demo credentials are needed.
+
+1. Launch. The privacy policy page appears; tap "Continue". Answer the
+   tracking question, and Google's consent form where it is shown.
+2. Tap "Next" on the introduction cards, then "Start my globe".
+3. Tap any country on the globe, then "Mark as visited". It is inked
+   in and the count at the top goes up. "Undo" reverses it.
+4. Tap "List" to search every country and territory and mark one the
+   same way.
+5. Tap + ("Add a trip"), choose a country, add a date, city, notes or
+   photos, tap "Save", then confirm.
+6. After pinning a few places with years, tap "Replay": the globe
+   turns through them year by year. "Share" makes a poster image.
+7. The gear (Settings) has poster inks, export/import, the privacy
+   policy and "Delete all pins, trips and photos".
+8. Widgets: long-press the Home Screen, tap +, search "NeVa Space".
+
+2. FUNCTION AND TARGET AUDIENCE
+
+For travellers who want to see and remember where they have been. The
+user marks the countries and territories they have visited on a 3D
+globe, optionally with trips, dates, notes and photos, and can replay
+and share their travels.
+
+3. EXTERNAL SERVICES
+
+- Cloud Firestore (Google): one read of public launch settings
+  (privacy page link, ads switches). No user data is written.
+- Firebase Crashlytics (Google): crash reports.
+- Google AdMob and the Google User Messaging Platform: ads and the
+  consent form.
+Pins, trips and photos stay on the device. No analytics SDK, no
+sign-in, no location permission, no AI service. Borders come from
+Natural Earth (public domain); the app names places as commonly known
+and takes no position on disputed borders.
+
+4. REGIONAL DIFFERENCES
+
+The privacy policy page shown at launch, and whether Google's consent
+form appears, depend on the device's region (e.g. EEA/UK). The
+features are the same everywhere.
+
+5. IN-APP PURCHASE
+
+None. The app is free with ads.
+```
+
+## App Privacy
+
+- Data linked to the user: none.
+- Used for tracking: device ID / advertising data (Google AdMob, only after the tracking prompt is allowed).
+- Not linked to identity: crash data (Firebase Crashlytics), advertising data.
+- Pins, trips and photos never leave the iPhone. No location data is collected.
+
+Match this against the archive's aggregated privacy report before submitting.
+
+## asc upload
+
+`asc/` is the asc-tool folder for this listing (run `asctool all` from the folder that holds it):
+
+- Name: `NeVa Space` in every locale, never translated.
+- Subtitle: en-GB only; every other locale is left empty.
+- Description: en-US only; every other locale falls back to it, so it is the same everywhere.
+- Keywords: translated per locale (`keywords.json`, each under 100 characters).
+- Screenshots: `asc/screenshots/<locale>/`, six 1206×2622 RGB PNGs, oxipng-optimised, for 39 locales. Captions are translated; the app UI inside is English. `hi` and the English locales use English captions.
+- Before running: put the API key ID, issuer ID and the App Store app ID in `asc/config.json`, and `AuthKey_<id>.p8` next to it.

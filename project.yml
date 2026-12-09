@@ -1,0 +1,239 @@
+# XcodeGen spec — regenerate the project with: xcodegen generate
+# Do not hand-edit Lofomatix.xcodeproj; change this file instead.
+name: Lofomatix
+
+options:
+  # old: bundleIdPrefix: com.zapp
+  bundleIdPrefix: com.bichbienhuynh
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.4"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+  # The release kit (release_kit.py) builds one-configuration copies of this spec (Debug only / Release only). The
+  # target's configFiles name both configurations, so each copy would otherwise fail validation.
+  disabledValidations:
+    - missingConfigs
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Set your Apple Developer Team ID here so it survives project regeneration.
+    DEVELOPMENT_TEAM: ""
+    # Release-kit rule: manual signing everywhere. Simulator builds are signed ad hoc ("-") and need no team.
+    # old: CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_STYLE: Manual
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+  # Debug and Release differ only in the bundle ID (the release kit's rule). Each one has its own iOS app in
+  # Firebase project lofomatix, and its plist in Config/<configuration>/ (git-ignored, copied in by the build script below).
+  configs:
+    Debug:
+      # Dev app: simulator, video and screenshots. Never uploaded.
+      APP_BUNDLE_ID: com.bichbienhuynh.dev.lofomatix
+    Release:
+      # Product app: the client's registered bundle ID.
+      APP_BUNDLE_ID: com.bichbienhuynh.lofomatix
+
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk
+    # Firebase 13.x requires Xcode 26.2+. Stay on 12.x while building with Xcode 16.
+    minVersion: "12.0.0"
+    maxVersion: "13.0.0"
+  GoogleSignIn:
+    url: https://github.com/google/GoogleSignIn-iOS
+    from: "10.0.0"
+  # AdMob (banners on Home and the match-over screen). Brings Google's consent SDK (UserMessagingPlatform) with it.
+  GoogleMobileAds:
+    url: https://github.com/googleads/swift-package-manager-google-mobile-ads
+    minorVersion: "13.3.0"
+
+targets:
+  Lofomatix:
+    type: application
+    platform: iOS
+    configFiles:
+      Debug: Config/App.xcconfig
+      Release: Config/App.xcconfig
+    sources:
+      - path: Lofomatix
+    settings:
+      base:
+        # old: PRODUCT_BUNDLE_IDENTIFIER: com.zapp.testbuild
+        # old: PRODUCT_BUNDLE_IDENTIFIER: com.bichbienhuynh.lofomatix
+        # Must match BUNDLE_ID in Config/<configuration>/GoogleService-Info.plist (Firebase project lofomatix).
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: Lofomatix
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+        # AdMob IDs. Client's rule: made-up IDs in AdMob's format in every build, never Google's test IDs; ads are
+        # requested but none load. For real ads, paste the IDs from AdMob → Apps here.
+        ADMOB_APP_ID: "ca-app-pub-3311997992783113~9780298891"
+        ADMOB_BANNER_UNIT_ID: "ca-app-pub-3311997992783113/2691823452"
+        # Google's install guide for the ads SDK asks for -ObjC.
+        OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
+        # Replace with REVERSED_CLIENT_ID from GoogleService-Info.plist once Google sign-in is enabled in Firebase.
+        GOOGLE_REVERSED_CLIENT_ID: com.googleusercontent.apps.REPLACE_ME
+    info:
+      path: Lofomatix/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Lofomatix
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+          # The app icon, centred (Assets.xcassets/LaunchLogo, 120 pt with rounded corners).
+          UIImageName: LaunchLogo
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+        # CricketData.org key, from Config/Secrets.xcconfig. Optional extra source.
+        CricketDataAPIKey: $(CRICKETDATA_API_KEY)
+        # SportMonks Cricket key, from Config/Secrets.xcconfig. Empty = ESPN's public feed carries every match.
+        SportMonksAPIKey: $(SPORTMONKS_API_KEY)
+        # AdMob, from the build settings above (AppConfig.Ads).
+        GADApplicationIdentifier: $(ADMOB_APP_ID)
+        LofomatixBannerAdUnitID: $(ADMOB_BANNER_UNIT_ID)
+        # Google's ad networks (developers.google.com/admob/ios/quick-start → SKAdNetwork).
+        SKAdNetworkItems:
+          - SKAdNetworkIdentifier: cstr6suwn9.skadnetwork
+          - SKAdNetworkIdentifier: 4fzdc2evr5.skadnetwork
+          - SKAdNetworkIdentifier: 2fnua5tdw4.skadnetwork
+          - SKAdNetworkIdentifier: ydx93a7ass.skadnetwork
+          - SKAdNetworkIdentifier: p78axxw29g.skadnetwork
+          - SKAdNetworkIdentifier: v72qych5uu.skadnetwork
+          - SKAdNetworkIdentifier: ludvb6z3bs.skadnetwork
+          - SKAdNetworkIdentifier: cp8zw746q7.skadnetwork
+          - SKAdNetworkIdentifier: 3sh42y64q3.skadnetwork
+          - SKAdNetworkIdentifier: c6k4g5qg8m.skadnetwork
+          - SKAdNetworkIdentifier: s39g8k73mm.skadnetwork
+          - SKAdNetworkIdentifier: wg4vff78zm.skadnetwork
+          - SKAdNetworkIdentifier: 3qy4746246.skadnetwork
+          - SKAdNetworkIdentifier: f38h382jlk.skadnetwork
+          - SKAdNetworkIdentifier: hs6bdukanm.skadnetwork
+          - SKAdNetworkIdentifier: mlmmfzh3r3.skadnetwork
+          - SKAdNetworkIdentifier: v4nxqhlyqp.skadnetwork
+          - SKAdNetworkIdentifier: wzmmz9fp6w.skadnetwork
+          - SKAdNetworkIdentifier: su67r6k2v3.skadnetwork
+          - SKAdNetworkIdentifier: yclnxrl5pm.skadnetwork
+          - SKAdNetworkIdentifier: t38b2kh725.skadnetwork
+          - SKAdNetworkIdentifier: 7ug5zh24hu.skadnetwork
+          - SKAdNetworkIdentifier: gta9lk7p23.skadnetwork
+          - SKAdNetworkIdentifier: vutu7akeur.skadnetwork
+          - SKAdNetworkIdentifier: y5ghdn5j9k.skadnetwork
+          - SKAdNetworkIdentifier: v9wttpbfk9.skadnetwork
+          - SKAdNetworkIdentifier: n38lu8286q.skadnetwork
+          - SKAdNetworkIdentifier: 47vhws6wlr.skadnetwork
+          - SKAdNetworkIdentifier: kbd757ywx3.skadnetwork
+          - SKAdNetworkIdentifier: 9t245vhmpl.skadnetwork
+          - SKAdNetworkIdentifier: a2p9lx4jpn.skadnetwork
+          - SKAdNetworkIdentifier: 22mmun2rn5.skadnetwork
+          - SKAdNetworkIdentifier: 44jx6755aq.skadnetwork
+          - SKAdNetworkIdentifier: k674qkevps.skadnetwork
+          - SKAdNetworkIdentifier: 4468km3ulz.skadnetwork
+          - SKAdNetworkIdentifier: 2u9pt9hc89.skadnetwork
+          - SKAdNetworkIdentifier: 8s468mfl3y.skadnetwork
+          - SKAdNetworkIdentifier: klf5c3l5u5.skadnetwork
+          - SKAdNetworkIdentifier: ppxm28t8ap.skadnetwork
+          - SKAdNetworkIdentifier: kbmxgpxpgc.skadnetwork
+          - SKAdNetworkIdentifier: uw77j35x4d.skadnetwork
+          - SKAdNetworkIdentifier: 578prtvx9j.skadnetwork
+          - SKAdNetworkIdentifier: 4dzt52r2t5.skadnetwork
+          - SKAdNetworkIdentifier: tl55sbb4fm.skadnetwork
+          - SKAdNetworkIdentifier: c3frkrj4fj.skadnetwork
+          - SKAdNetworkIdentifier: e5fvkxwrpn.skadnetwork
+          - SKAdNetworkIdentifier: 8c4e2ghe7u.skadnetwork
+          - SKAdNetworkIdentifier: 3rd42ekr43.skadnetwork
+          - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
+          - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
+        CFBundleURLTypes:
+          - CFBundleURLName: google-sign-in
+            CFBundleURLSchemes:
+              - $(GOOGLE_REVERSED_CLIENT_ID)
+          - CFBundleURLName: deep-links
+            CFBundleURLSchemes:
+              - lofomatix
+    # No entitlements: the app has no sign-in (anonymous Firebase account only, PLAN.md §P.9).
+    postBuildScripts:
+      # Firebase config for this configuration: Config/Debug (dev app) or Config/Release (product app).
+      # old: the plist was Lofomatix/Resources/GoogleService-Info.plist, the same file in every build.
+      - name: Copy Firebase config for this configuration
+        script: |
+          src="$SRCROOT/Config/$CONFIGURATION/GoogleService-Info.plist"
+          [ -f "$src" ] || { echo "error: $src is missing"; exit 1; }
+          cp "$src" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
+        inputFiles:
+          - $(SRCROOT)/Config/$(CONFIGURATION)/GoogleService-Info.plist
+        outputFiles:
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+    dependencies:
+      - package: Firebase
+        product: FirebaseAuth
+      - package: Firebase
+        product: FirebaseDatabase
+      - package: Firebase
+        product: FirebaseCrashlytics
+      # Launch announcement page (PLAN.md §P.22). Free on the Spark plan.
+      - package: Firebase
+        product: FirebaseRemoteConfig
+      - package: GoogleSignIn
+        product: GoogleSignIn
+      - package: GoogleMobileAds
+        product: GoogleMobileAds
+
+  LofomatixTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: LofomatixTests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        # old: PRODUCT_BUNDLE_IDENTIFIER: com.zapp.testbuild.tests
+        # old: PRODUCT_BUNDLE_IDENTIFIER: com.bichbienhuynh.lofomatix.tests
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
+    dependencies:
+      - target: Lofomatix
+
+  # App Store screenshots (StoreShotsUITests; runs only when SCREENSHOT_DIR is set). Not in the Production kit.
+  LofomatixUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: LofomatixUITests
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).uitests
+        TEST_TARGET_NAME: Lofomatix
+    dependencies:
+      - target: Lofomatix
+
+schemes:
+  Lofomatix:
+    build:
+      targets:
+        Lofomatix: all
+        LofomatixTests: [test]
+        LofomatixUITests: [test]
+    run:
+      config: Debug
+      commandLineArguments:
+        "-useMockServices": false
+        "-mockSignedIn": false
+        "-useFirebaseEmulators": false
+        "-autoSignInGuest": false
+        "-showOnboarding": false
+        "-skipOnboarding": false
+    test:
+      config: Debug
+      targets:
+        - LofomatixTests
+        - LofomatixUITests
+    archive:
+      config: Release

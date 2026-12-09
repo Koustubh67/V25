@@ -1,0 +1,71 @@
+{
+  "app_store_connect": {
+    "key_id": "YOUR_KEY_ID",
+    "issuer_id": "YOUR_ISSUER_ID"
+  },
+  "metadata": {
+    "app_id": "YOUR_APP_ID",
+    "package_id": "<product bundle ID>",
+    "email": "<Apple account email>",
+    "name": "<App Name>",
+    "release_notes": "",
+    "support_url": "https://<domain>/support/",
+    "privacy_url": "https://<domain>/privacy/",
+    "primary_category": "<CATEGORY e.g. TRAVEL>",
+    "update_version": "",
+    "marketing_url": "https://<domain>/",
+    "copyright": "2026 <App Name>"
+  },
+  "default_language": "en-US",
+  "localizations": [
+    "ar-SA",
+    "ca",
+    "cs",
+    "da",
+    "de-DE",
+    "el",
+    "en-AU",
+    "en-CA",
+    "en-GB",
+    "en-US",
+    "es-ES",
+    "es-MX",
+    "fi",
+    "fr-CA",
+    "fr-FR",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "ms",
+    "nl-NL",
+    "no",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "ru",
+    "sk",
+    "sv",
+    "th",
+    "tr",
+    "uk",
+    "vi",
+    "zh-Hans",
+    "zh-Hant"
+  ],
+  "specific_name_locales": {},
+  "inapp": {
+    "iap_metadata": [],
+    "availability": {
+      "available_in_all_territories": true,
+      "territories": []
+    },
+    "iap_territory_id": "USA",
+    "review_image_path": ""
+  }
+}

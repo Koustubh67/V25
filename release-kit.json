@@ -1,0 +1,72 @@
+{
+  "app": "Lofomatix",
+  "spec": "project.yml",
+  "kitDir": "Lofomatix-Release-Kit",
+  "plistDest": "Config/GoogleService-Info.plist",
+  "rewrite": {
+    "Config/$CONFIGURATION/": "Config/",
+    "Config/$(CONFIGURATION)/": "Config/"
+  },
+  "debug": {
+    "config": "Debug",
+    "preset": "debug",
+    "plist": "Config/Debug/GoogleService-Info.plist",
+    "team": "D8FX7NXXKB",
+    "ownWords": [
+      "Zapp",
+      "zapp",
+      "Koustubh",
+      "koustubh",
+      "kishoredubey"
+    ],
+    "extra": [
+      "Config/App.xcconfig",
+      "Config/Secrets.xcconfig",
+      "backend/test/fixtures"
+    ],
+    "purpose": "Dev build for recording the app video and the screenshots on the Simulator. Not for App Store upload. It uses the dev bundle ID and the dev Firebase app, so it never touches the product app's analytics or crash reports.",
+    "schemes": {
+      "Lofomatix Demo": [
+        "-demoData",
+        "-skipOnboarding"
+      ],
+      "Lofomatix Fresh start": [
+        "-resetData"
+      ]
+    },
+    "steps": [
+      "Pick the **Lofomatix Demo** scheme and an iPhone simulator (iPhone 16 Pro or newer), then press Run. It runs offline on sample data, already signed in as a guest, and opens straight on Home. The live demo match restarts every time you press Run and ends after about a minute.",
+      "**Lofomatix Fresh start** opens like a new install (the intro, then the team picker), for onboarding shots. It starts afresh on every launch.",
+      "The plain **Lofomatix** scheme runs against Firebase and the live score feeds, like the store app."
+    ],
+    "info": {}
+  },
+  "production": {
+    "config": "Release",
+    "preset": "release",
+    "plist": "Config/Release/GoogleService-Info.plist",
+    "team": "",
+    "extra": [
+      "Config/App.xcconfig",
+      "Config/Secrets.xcconfig"
+    ],
+    "dropTargets": [
+      "LofomatixTests",
+      "LofomatixUITests"
+    ],
+    "purpose": "Product build for archiving and uploading to App Store Connect.",
+    "steps": [
+      "In the Apple Developer account, register the App ID `com.bichbienhuynh.lofomatix`. It needs no extra capabilities (no App Group, no extensions, no push). Then create an App Store distribution profile for it.",
+      "Signing is manual: under Signing & Capabilities for the **Lofomatix** target, set your team and pick that profile.",
+      "Use Xcode 26 or later (App Store Connect requires the iOS 26 SDK). Choose **Any iOS Device (arm64)**, then Product → Archive → Distribute App → App Store Connect.",
+      "Fill in the listing with the asc tool from `../asc/` (add the API key, the app ID and the Apple account email to `asc/config.json` first), or by hand from the files in `../asc/` (name, subtitle, description, keywords, review notes)."
+    ],
+    "notes": [
+      "Firebase is already set up for this bundle ID (`Config/GoogleService-Info.plist`); nothing to register there. The AdMob IDs in `project.yml` are placeholders in AdMob's format by the client's choice: ads are requested but none are served until the real IDs from AdMob replace them."
+    ]
+  },
+  "screenshots": {
+    "from": "asc",
+    "to": "asc"
+  }
+}

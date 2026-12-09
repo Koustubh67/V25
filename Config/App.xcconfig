@@ -1,0 +1,6 @@
+// Build settings shared by every configuration. Secrets live in Secrets.xcconfig (git-ignored).
+// Copy Secrets.example.xcconfig to Secrets.xcconfig and paste your keys there (SportMonks, optional CricketData).
+// No keys at all still works: scores then come from ESPN's public feed.
+CRICKETDATA_API_KEY =
+SPORTMONKS_API_KEY =
+#include? "Secrets.xcconfig"

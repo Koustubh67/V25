@@ -1,0 +1,298 @@
+<title>Client App Release Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column with a side index on wide screens; Debug (green) and Production (amber) are colour-coded throughout. */
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --fg: #1b2230; --muted: #5a6476; --line: #dde1e8;
+  --accent: #2459c9; --debug: #17643e; --debug-bg: #e7f4ec; --prod: #8a4b00; --prod-bg: #fbf0df;
+  --code-bg: #eef1f6;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151d; --surface: #181e29; --fg: #e4e8ef; --muted: #9aa4b5; --line: #2a3242;
+  --accent: #7aa4ff; --debug: #6fd39d; --debug-bg: #16301f; --prod: #f0b45a; --prod-bg: #33260f; --code-bg: #1f2633;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11151d; --surface: #181e29; --fg: #e4e8ef; --muted: #9aa4b5; --line: #2a3242;
+  --accent: #7aa4ff; --debug: #6fd39d; --debug-bg: #16301f; --prod: #f0b45a; --prod-bg: #33260f; --code-bg: #1f2633;
+  color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 var(--body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; }
+@media (max-width: 860px) { .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; } nav.index { position: static !important; } }
+nav.index { position: sticky; top: calc(24px + env(safe-area-inset-top, 0px)); align-self: start; font-size: 14px; }
+nav.index p { font: 700 12px var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+nav.index ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+nav.index a { color: var(--fg); text-decoration: none; } nav.index a:hover { color: var(--accent); }
+main { min-width: 0; max-width: 760px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.2; }
+h1 { font-size: 40px; font-weight: 800; margin: 0 0 12px; letter-spacing: -.01em; }
+h2 { font-size: 25px; font-weight: 700; margin: 56px 0 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+h2 .n { color: var(--accent); margin-right: 8px; }
+h3 { font-size: 18px; margin: 28px 0 8px; }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; }
+a { color: var(--accent); }
+code { font: 14px var(--mono); background: var(--code-bg); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.55 var(--mono); }
+pre code { background: none; padding: 0; overflow-wrap: normal; }
+.table { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+th { font: 700 12.5px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 24px; }
+@media (max-width: 640px) { .sides { grid-template-columns: minmax(0, 1fr); } }
+.side { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.side b { display: inline-block; font: 700 13px var(--mono); padding: 2px 8px; border-radius: 5px; margin-bottom: 8px; }
+.side p { margin: 0; font-size: 15px; color: var(--muted); }
+.side.d b { color: var(--debug); background: var(--debug-bg); }
+.side.p b { color: var(--prod); background: var(--prod-bg); }
+.side.a b { color: var(--accent); background: var(--code-bg); }
+.rules { list-style: none; padding: 0; display: grid; gap: 10px; }
+.rules li { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.rules strong { font-family: var(--display); }
+.done { background: var(--debug-bg); padding: 8px 12px; border-radius: 6px; font-size: 15.5px; }
+.done::before { content: "Done when "; font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--debug); margin-right: 6px; }
+.never { background: var(--prod-bg); padding: 8px 12px; border-radius: 6px; font-size: 15.5px; }
+.never::before { content: "Rule"; font: 700 12px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--prod); margin-right: 8px; }
+.check { list-style: none; padding: 0; display: grid; gap: 6px; }
+.check label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.check input { margin-top: 5px; accent-color: var(--debug); }
+.tag { font: 600 12px var(--mono); padding: 1px 6px; border-radius: 4px; }
+.tag.d { color: var(--debug); background: var(--debug-bg); } .tag.p { color: var(--prod); background: var(--prod-bg); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+
+<div class="wrap">
+<nav class="index" aria-label="Sections">
+  <p>Steps</p>
+  <ol>
+    <li><a href="#rules">Ground rules</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#s1">Project shape</a></li>
+    <li><a href="#s2">Firebase</a></li>
+    <li><a href="#s3">Demo data</a></li>
+    <li><a href="#s4">Listing &amp; asc</a></li>
+    <li><a href="#s5">Screenshots</a></li>
+    <li><a href="#s6">Video steps</a></li>
+    <li><a href="#s7">Build the kit</a></li>
+    <li><a href="#s8">Verify</a></li>
+    <li><a href="#s9">Hand over</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#gotchas">Gotchas</a></li>
+  </ol>
+</nav>
+<main>
+<h1>Client App Release Kit</h1>
+<p class="lede">How to turn a SwiftUI + XcodeGen client app into the three things we hand over: a Debug build for testing and video, a Production build for the publisher, and an <code>asc/</code> folder with the App Store listing.</p>
+
+<div class="sides">
+  <div class="side d"><b>Debug/</b><p>Dev bundle ID, dev Firebase plist, demo schemes. For video, screenshots and testers. Simulator only, never uploaded.</p></div>
+  <div class="side p"><b>Production/</b><p>Registered bundle ID and product plist only. The publisher archives and uploads it from their own Mac.</p></div>
+  <div class="side a"><b>asc/</b><p>Listing for the <code>asctool</code> CLI: name, subtitle, description, keywords, review notes, screenshots for 39 locales.</p></div>
+</div>
+
+<p>All three live in one generated folder, <code>&lt;App&gt;-Release-Kit/</code>, built by <code>release_kit.py</code> from the app's own source. Never edit the kit by hand: change the app, its docs or <code>release-kit.json</code>, then rebuild.</p>
+<pre><code>&lt;App&gt;/                          the app repo (you edit this)
+  project.yml                   XcodeGen spec with Debug + Release configurations
+  Config/Debug/GoogleService-Info.plist
+  Config/Release/GoogleService-Info.plist
+  release-kit.json              what goes into each side of the kit
+  docs/release-kit/metadata.md  listing, human-readable
+  docs/release-kit/video-steps.md
+  docs/app-store/captions.json  screenshot captions per locale
+  docs/app-store/raw/           raw UI captures from a UI test
+  scripts/make-store-screenshots.swift
+  asc/                          listing JSON + asc/screenshots/&lt;locale&gt;/
+  &lt;App&gt;-Release-Kit/            generated, gitignored
+    Debug/  Production/  asc/  Metadata.md  Video-Steps.md</code></pre>
+<p>Worked examples: <code>ClientApps/Novaglobe/</code> (NeVa Space) and <code>ClientApps/Novodime/</code> (Novadime). Tools and templates: <code>ClientApps/release-kit-tools/</code>.</p>
+
+<h2 id="rules">Ground rules</h2>
+<ul class="rules">
+  <li><strong>Never build Production locally.</strong> No archive and no Release <code>xcodebuild</code> on any of our Macs. Build and test Debug only. Production is checked with <code>-list</code> and <code>-showBuildSettings</code>, and the publisher archives it.</li>
+  <li><strong>Sides are sealed.</strong> Debug holds no product bundle ID, App Group, team or plist, and Production holds none of Debug's. The kit script fails the run on a leak.</li>
+  <li><strong>Keep IDs private.</strong> Bundle IDs, team IDs, Firebase IDs and the Apple account email stay in the app folder and the private registry: never in ClickUp, chat, store copy, screenshots or <code>Metadata.md</code>. <code>Production/</code> and <code>asc/config.json</code> go to the publisher only.</li>
+  <li><strong>Never invent a product bundle ID.</strong> Use a marked placeholder (<code>com.pending.&lt;app&gt;</code>) until the client sends the registered one.</li>
+  <li><strong>Manual signing everywhere</strong> (<code>CODE_SIGN_STYLE: Manual</code>). Simulator builds need no signing.</li>
+  <li><strong>Where it runs.</strong> The Mac Studio does development (Debug builds, tests, captures when asked). The kit and <code>asc/</code> are built on the MacBook after <code>studio pull-src &lt;App&gt;</code>.</li>
+</ul>
+
+<h2 id="tools">Tools</h2>
+<pre><code>brew install xcodegen oxipng
+curl -fsSL https://pub-ddf79d0efd9348e0b3804976882f45eb.r2.dev/asctool/install.sh | bash</code></pre>
+<p>Also Xcode 26 or later and <code>python3</code>. In <code>release-kit-tools/</code>:</p>
+<div class="table"><table>
+<tr><th>File</th><th>Use</th></tr>
+<tr><td><code>release_kit.py</code></td><td>Builds <code>&lt;App&gt;-Release-Kit/</code> from <code>release-kit.json</code></td></tr>
+<tr><td><code>make-store-screenshots.swift</code></td><td>Frames raw captures with a translated caption: 39 locales at 1206×2622</td></tr>
+<tr><td><code>templates/release-kit.json</code></td><td>Starting kit config</td></tr>
+<tr><td><code>templates/asc/*</code></td><td>Starting <code>asc/</code> folder</td></tr>
+<tr><td><code>templates/docs/*</code></td><td><code>captions.json</code>, and example <code>metadata.md</code> and <code>video-steps.md</code></td></tr>
+<tr><td><code>templates/StoreShotsUITests.swift.example</code></td><td>UI test that captures the store screenshots</td></tr>
+</table></div>
+
+<h2 id="s1"><span class="n">1</span>Project shape</h2>
+<p>An XcodeGen project with two configurations that differ only in IDs:</p>
+<pre><code>settings:
+  base:
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: &lt;DEV_TEAM_ID&gt;
+    "CODE_SIGN_IDENTITY[sdk=iphonesimulator*]": "-"
+  configs:
+    Debug:
+      APP_BUNDLE_ID: &lt;dev bundle ID&gt;
+      APP_GROUP: group.&lt;dev bundle ID&gt;
+    Release:
+      APP_BUNDLE_ID: &lt;product bundle ID or com.pending.&lt;app&gt;&gt;
+      APP_GROUP: group.&lt;product bundle ID&gt;
+targets:
+  &lt;App&gt;:
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID) } }
+    postBuildScripts:
+      - name: Copy Firebase config for this configuration
+        script: |
+          src="$SRCROOT/Config/$CONFIGURATION/GoogleService-Info.plist"
+          [ -f "$src" ] || { echo "error: $src is missing"; exit 1; }
+          cp "$src" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/GoogleService-Info.plist"
+  &lt;App&gt;Widget:
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widget } }</code></pre>
+<p>Entitlements use <code>$(APP_GROUP)</code>.</p>
+<p class="done"><code>xcodegen generate</code> works and a Debug simulator build shows the dev bundle ID in the built <code>Info.plist</code>.</p>
+
+<h2 id="s2"><span class="n">2</span>Firebase: two iOS apps, one project</h2>
+<p>Each app has its own Firebase project, holding two iOS apps:</p>
+<ol>
+  <li><span class="tag d">Debug</span> the dev bundle ID → <code>Config/Debug/GoogleService-Info.plist</code></li>
+  <li><span class="tag p">Release</span> the registered bundle ID, created only once the client sends it → <code>Config/Release/GoogleService-Info.plist</code></li>
+</ol>
+<p>The plist's <code>BUNDLE_ID</code> must equal the built bundle ID, or Firebase doesn't start. Check it with <code>/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' &lt;plist&gt;</code>. Both plists are gitignored.</p>
+
+<h2 id="s3"><span class="n">3</span>Demo data for Debug</h2>
+<p>The video person presses Run and records, with nothing to set up. Add these launch arguments, for testing only:</p>
+<div class="table"><table>
+<tr><th>Argument</th><th>Does</th></tr>
+<tr><td><code>-demoData</code></td><td>Fills realistic sample data on first launch</td></tr>
+<tr><td><code>-skipOnboarding</code></td><td>Opens straight on Home</td></tr>
+<tr><td><code>-resetData</code></td><td>Fresh, in-memory install, for onboarding shots</td></tr>
+<tr><td><code>--ui-testing</code></td><td>UI tests only: no ads, no Firebase</td></tr>
+</table></div>
+<p>Each becomes a Debug scheme through <code>schemes</code> in <code>release-kit.json</code>. Apps that show money get a <code>DefaultCurrency</code> Info.plist hook, preset to <code>USD</code> through <code>debug.info</code>.</p>
+
+<h2 id="s4"><span class="n">4</span>Listing: metadata.md and asc/</h2>
+<p>Write <code>docs/release-kit/metadata.md</code> first, then the same content as <code>asc/</code> (copy <code>templates/asc/</code>). Every claim must be something the app does today; use the real button labels, grepped from the source.</p>
+<div class="table"><table>
+<tr><th>Field</th><th>Limit</th><th>Rule</th></tr>
+<tr><td>Name</td><td>30</td><td>Exactly the client's name. Never translated: <code>name.json</code> en-US only, <code>specific_name_locales: {}</code></td></tr>
+<tr><td>Subtitle</td><td>30</td><td><b>en-GB only</b>: <code>{"en-US": "", "en-GB": "…"}</code></td></tr>
+<tr><td>Description</td><td>4000</td><td><b>en-US only</b>: other locales fall back to it</td></tr>
+<tr><td>Keywords</td><td>100</td><td>All 39 locales. Commas with no spaces, no app name, no competitor names. <code>hi</code> and <code>en-*</code> use the English set</td></tr>
+<tr><td>Promotional text</td><td>170</td><td>In <code>metadata.md</code> only</td></tr>
+<tr><td>Review notes</td><td>–</td><td><code>app_review_information_notes.txt</code>: core feature with exact taps, audience, external services, regional differences, in-app purchases</td></tr>
+</table></div>
+<h3><code>asc/config.json</code></h3>
+<ul>
+  <li><code>metadata.package_id</code> = the product bundle ID, and <code>email</code> = the client's Apple account email. Also set the name, URLs, category and copyright.</li>
+  <li><code>localizations</code> = the 39 codes, and <code>default_language</code> = <code>en-US</code>.</li>
+  <li><code>key_id</code>, <code>issuer_id</code> and <code>app_id</code> stay <code>YOUR_…</code> for the publisher, who puts <code>AuthKey_&lt;id&gt;.p8</code> next to <code>config.json</code>.</li>
+</ul>
+<p>Locales: <code>ar-SA ca cs da de-DE el en-AU en-CA en-GB en-US es-ES es-MX fi fr-CA fr-FR he hi hr hu id it ja ko ms nl-NL no pl pt-BR pt-PT ro ru sk sv th tr uk vi zh-Hans zh-Hant</code>. For <code>hi</code>, use English with en-GB spelling, never Devanagari.</p>
+<p class="done"><code>bash ~/.asctool/scripts/validate.sh</code> (run from the app folder) shows no <code>[FAIL]</code>, and every URL returns 200.</p>
+
+<h2 id="s5"><span class="n">5</span>Store screenshots</h2>
+<ol>
+  <li><b>Capture.</b> Copy <code>StoreShotsUITests.swift.example</code> into <code>UITests/</code>, change the taps to match your app, and run it with demo data on an iPhone 17 simulator, which captures at 1206×2622 natively:
+<pre><code>TEST_RUNNER_SCREENSHOT_DIR="$PWD/docs/app-store/raw" xcodebuild test \
+  -project &lt;App&gt;.xcodeproj -scheme &lt;App&gt; -configuration Debug \
+  -destination 'platform=iOS Simulator,name=iPhone 17' \
+  -only-testing:&lt;App&gt;UITests/StoreShotsUITests</code></pre>
+  Name captures without numbers (<code>home.png</code>); the framer adds <code>01-</code>, <code>02-</code> and so on. Look at each capture: no keyboard, no half-finished animation, no leftover search bar.</li>
+  <li><b>Captions.</b> <code>docs/app-store/captions.json</code>: <code>shots</code> lists the raw file names in upload order, and <code>locales</code> gives 6 captions per locale. Each caption has exactly one <code>\n</code>, making two short, balanced lines.</li>
+  <li><b>Render.</b> Copy <code>make-store-screenshots.swift</code> into <code>scripts/</code> and change only its colours (<code>top</code>, <code>bottom</code>, <code>gold</code>):
+<pre><code>swift scripts/make-store-screenshots.swift docs/app-store/raw docs/app-store/captions.json asc/screenshots 1206x2622</code></pre>
+  The output is opaque RGB PNG, since App Store Connect rejects alpha. The only other allowed size is 1179×2556.</li>
+  <li><b>Check.</b> Look at a contact sheet of ar-SA, he, th, ja, zh-Hant and the longest Latin locale, then run <code>asc screenshots validate --path asc/screenshots/en-US --device-type IPHONE_61</code>.</li>
+</ol>
+
+<h2 id="s6"><span class="n">6</span>Video steps</h2>
+<p><code>docs/release-kit/video-steps.md</code> has two parts. Setup: open <code>Debug/&lt;App&gt;.xcodeproj</code>, pick the demo scheme and an iPhone 17 Pro Max simulator, Run, tap <b>Continue</b> on the privacy page, then <b>Allow</b> on the tracking prompt. Then a shot list of 60 seconds at most, with time, scheme, the exact taps (labels in bold) and a caption for each shot. Add widgets during setup, not on camera. Export the promo as H.264 <code>.mp4</code>, up to 60 s. The App Store app preview is a 15–30 s cut at 886×1920.</p>
+
+<h2 id="s7"><span class="n">7</span>Build the kit</h2>
+<p>Copy <code>templates/release-kit.json</code> into the app folder and fill it in:</p>
+<ul>
+  <li><code>debug.team</code> is the dev team ID. <code>production.team</code> stays <code>""</code>, because the publisher sets their own.</li>
+  <li><code>debug.ownWords</code> lists names that must never reach Production, such as our company name.</li>
+  <li><code>debug.schemes</code> maps each scheme name to its launch arguments. <code>production.dropTargets</code> lists the test targets.</li>
+  <li><code>steps</code> is each side's README text. For Production: App IDs to register, manual signing, archive, asc upload.</li>
+</ul>
+<pre><code>python3 release-kit-tools/release_kit.py &lt;App&gt;     # run from ClientApps/</code></pre>
+<p>It wipes and rebuilds the kit, runs <code>xcodegen generate</code> in each side, oxipng-optimises the screenshots and leak-scans both sides. If the scan names a file, fix that source file (often <code>metadata.md</code>), never the kit.</p>
+<pre><code># .gitignore
+/&lt;App&gt;-Release-Kit/
+/asc/screenshots/
+/asc/config.json
+/asc/AuthKey_*.p8</code></pre>
+<p class="done">it prints <code>OK</code> and <code>forbidden-word scan clean</code> for both sides.</p>
+
+<h2 id="s8"><span class="n">8</span>Verify</h2>
+<h3><span class="tag d">Debug</span> really run it</h3>
+<pre><code>cd &lt;App&gt;/&lt;kitDir&gt;/Debug
+xcodebuild test -project &lt;App&gt;.xcodeproj -scheme &lt;App&gt; \
+  -destination 'platform=iOS Simulator,name=iPhone 17' -only-testing:&lt;App&gt;Tests</code></pre>
+<p>Install it and launch it with the demo scheme's arguments. Check that the privacy page loads, <b>Continue</b> leads to the tracking prompt, and Home shows the demo data. Check the built <code>Info.plist</code> has the dev bundle ID and the right display name.</p>
+<h3><span class="tag p">Production</span> inspect only, never build</h3>
+<pre><code>cd &lt;App&gt;/&lt;kitDir&gt;/Production
+xcodebuild -list -project &lt;App&gt;.xcodeproj        # Release only, no test targets
+xcodebuild -showBuildSettings -project &lt;App&gt;.xcodeproj -target &lt;App&gt; -configuration Release \
+  | grep -E " (PRODUCT_BUNDLE_IDENTIFIER|APP_GROUP|CODE_SIGN_STYLE) = "
+/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' Config/GoogleService-Info.plist</code></pre>
+<p class="never">Never archive or run a Release build here. Report Production as "inspected, not built".</p>
+
+<h2 id="s9"><span class="n">9</span>Hand over</h2>
+<div class="table"><table>
+<tr><th>To</th><th>Send</th></tr>
+<tr><td>Video / screenshot person</td><td><code>Debug/</code>, <code>Video-Steps.md</code>, <code>Metadata.md</code></td></tr>
+<tr><td>Publisher</td><td><code>Production/</code>, <code>asc/</code>, <code>Metadata.md</code></td></tr>
+</table></div>
+<p>The publisher:</p>
+<ol>
+  <li>registers the App IDs (the app and <code>.widget</code>) with the App Group, and creates App Store distribution profiles;</li>
+  <li>sets their team and those profiles in Xcode (manual signing);</li>
+  <li>archives with <b>Any iOS Device (arm64)</b>, then Distribute App → App Store Connect;</li>
+  <li>fills in <code>asc/config.json</code>, adds the <code>.p8</code> key, and runs <code>asctool all</code> from the kit folder.</li>
+</ol>
+<p>Report anything that would block them: a placeholder bundle ID, placeholder ad IDs, an unchecked app name, a launch screen that can't be passed.</p>
+
+<h2 id="checklist">Checklist</h2>
+<ul class="check">
+  <li><label><input type="checkbox" id="c1"> <span><code>project.yml</code>: Debug and Release IDs, Manual signing, plist copy script</span></label></li>
+  <li><label><input type="checkbox" id="c2"> <span>Both Firebase plists present, each <code>BUNDLE_ID</code> matching its configuration</span></label></li>
+  <li><label><input type="checkbox" id="c3"> <span><code>-demoData</code>, <code>-skipOnboarding</code> and <code>-resetData</code> work</span></label></li>
+  <li><label><input type="checkbox" id="c4"> <span><code>metadata.md</code> written, with every limited field counted</span></label></li>
+  <li><label><input type="checkbox" id="c5"> <span><code>asc/</code>: name untranslated, subtitle en-GB only, description en-US only, 39 keyword sets, validator shows no <code>[FAIL]</code></span></label></li>
+  <li><label><input type="checkbox" id="c6"> <span>Raw captures checked; 39 × 6 screenshots at 1206×2622 RGB; contact sheet read</span></label></li>
+  <li><label><input type="checkbox" id="c7"> <span><code>video-steps.md</code> uses the real labels and stays within 60 s</span></label></li>
+  <li><label><input type="checkbox" id="c8"> <span><code>release_kit.py</code> prints <code>OK</code> with both scans clean</span></label></li>
+  <li><label><input type="checkbox" id="c9"> <span>Debug tested and launched; Production inspected, not built</span></label></li>
+  <li><label><input type="checkbox" id="c10"> <span>Kit, <code>asc/screenshots/</code>, <code>asc/config.json</code> and <code>*.p8</code> gitignored</span></label></li>
+</ul>
+
+<h2 id="gotchas">Gotchas</h2>
+<ul>
+  <li><code>xcodegen generate --quiet</code> crashes on XcodeGen 2.46; the script runs it without the flag.</li>
+  <li><code>xcodebuild test</code> passes environment variables to the test runner only with the <code>TEST_RUNNER_</code> prefix.</li>
+  <li>In a capture UI test, typing <code>"\n"</code> into a field can submit the form. Move focus instead.</li>
+  <li>A <code>.searchable</code> chooser that pops back to a form must close its search first (<code>isPresented:</code>), or the search bar stays over the form.</li>
+  <li>The asc tool picks the screenshot slot by width: 1206 or 1179 → 6.3", 1284 or 1242 → 6.5", 1320, 1290 or 1260 → 6.9". Use asctool v3.5.0 or later, which also fixes the <code>((n++))</code> exit under <code>set -e</code>.</li>
+</ul>
+</main>
+</div>
+<script>
+document.querySelectorAll('.check input').forEach(function (box) {
+  try { box.checked = localStorage.getItem('rk-' + box.id) === '1'; } catch (e) {}
+  box.addEventListener('change', function () { try { localStorage.setItem('rk-' + box.id, box.checked ? '1' : '0'); } catch (e) {} });
+});
+</script>

@@ -1,0 +1,58 @@
+{
+  "app": "<App Name>",
+  "spec": "project.yml",
+  "kitDir": "<App-Name>-Release-Kit",
+  "plistDest": "Config/GoogleService-Info.plist",
+  "rewrite": {
+    "Config/$CONFIGURATION/": "Config/"
+  },
+  "docs": {
+    "Metadata.md": "docs/release-kit/metadata.md",
+    "Video-Steps.md": "docs/release-kit/video-steps.md"
+  },
+  "debug": {
+    "config": "Debug",
+    "preset": "debug",
+    "plist": "Config/Debug/GoogleService-Info.plist",
+    "team": "<DEV_TEAM_ID>",
+    "ownWords": [
+      "<Dev team name>"
+    ],
+    "purpose": "Dev build for recording the app video and screenshots on the Simulator or an iPhone. Not for App Store upload. Installing it replaces any other app with the same dev bundle ID.",
+    "schemes": {
+      "<App> Demo": [
+        "-demoData",
+        "-skipOnboarding"
+      ],
+      "<App> Fresh start": [
+        "-resetData"
+      ]
+    },
+    "steps": [
+      "Pick the **<App> Demo** scheme and an iPhone simulator, then press Run.",
+      "Follow `../Video-Steps.md` for the shot list."
+    ],
+    "info": {}
+  },
+  "production": {
+    "config": "Release",
+    "preset": "release",
+    "plist": "Config/Release/GoogleService-Info.plist",
+    "team": "",
+    "dropTargets": [
+      "<App>Tests",
+      "<App>UITests"
+    ],
+    "purpose": "Product build for archiving and uploading to App Store Connect.",
+    "steps": [
+      "In the Apple Developer account, register the App IDs `<bundle ID>` and `<bundle ID>.widget`, both with the App Group `group.<bundle ID>`, then create an App Store distribution profile for each.",
+      "Signing is manual: under Signing & Capabilities, set your team and pick those profiles for the **<App>** and **<App>Widget** targets.",
+      "Choose **Any iOS Device (arm64)**, then Product → Archive → Distribute App → App Store Connect.",
+      "Fill in the listing with the asc tool from `../asc/` (add the API key and app ID to `asc/config.json` first), or by hand from `../Metadata.md`."
+    ]
+  },
+  "screenshots": {
+    "from": "asc",
+    "to": "asc"
+  }
+}

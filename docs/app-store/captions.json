@@ -1,0 +1,324 @@
+{
+  "shots": [
+    "home",
+    "match",
+    "game",
+    "iq",
+    "play",
+    "series"
+  ],
+  "locales": {
+    "ar-SA": [
+      "كريكيت مباشر،\nكرة بكرة",
+      "بطاقات النتائج\nوالتعليق المباشر",
+      "اضرب وارمِ\nفي Super Over",
+      "اقرأ الكرة التالية\nمع Cricket IQ",
+      "اختر فريقك،\nوحدّد الإيقاع",
+      "كل السلاسل\nوالدوريات"
+    ],
+    "ca": [
+      "Críquet en directe,\nbola a bola",
+      "Marcadors en directe\ni comentaris",
+      "Bateja i llança\nun Super Over",
+      "Llegeix la pròxima\nbola amb Cricket IQ",
+      "Tria el teu equip,\nmarca el ritme",
+      "Totes les sèries\ni lligues"
+    ],
+    "cs": [
+      "Živý kriket,\nmíček po míčku",
+      "Skóre i komentáře\nv přímém přenosu",
+      "Odpaluj a nadhazuj\nv režimu Super Over",
+      "Odhadni další míček\ns Cricket IQ",
+      "Vyber si tým,\nnastav tempo",
+      "Všechny série\na ligy"
+    ],
+    "da": [
+      "Live cricket,\nbold for bold",
+      "Scorekort og\nkommentarer live",
+      "Bat og bowl\ni en Super Over",
+      "Læs næste bold\nmed Cricket IQ",
+      "Vælg dit hold,\nsæt tempoet",
+      "Alle serier\nog ligaer"
+    ],
+    "de-DE": [
+      "Live-Cricket,\nBall für Ball",
+      "Scorecards und\nKommentar live",
+      "Schlagen und bowlen\nim Super Over",
+      "Nächsten Ball lesen\nmit Cricket IQ",
+      "Team wählen,\nTempo bestimmen",
+      "Alle Serien\nund Ligen"
+    ],
+    "el": [
+      "Κρίκετ ζωντανά,\nμπάλα προς μπάλα",
+      "Αναλυτικό σκορ και\nσχολιασμός ζωντανά",
+      "Χτύπα και ρίξε\nσε ένα Super Over",
+      "Διάβασε την επόμενη\nμπάλα με Cricket IQ",
+      "Διάλεξε ομάδα,\nόρισε τον ρυθμό",
+      "Όλες οι σειρές\nκαι τα πρωταθλήματα"
+    ],
+    "en-AU": [
+      "Live cricket,\nball by ball",
+      "Scorecards and\ncommentary, live",
+      "Bat and bowl\na Super Over",
+      "Read the next ball\nwith Cricket IQ",
+      "Pick your side,\nset the pace",
+      "Every series\nand league"
+    ],
+    "en-CA": [
+      "Live cricket,\nball by ball",
+      "Scorecards and\ncommentary, live",
+      "Bat and bowl\na Super Over",
+      "Read the next ball\nwith Cricket IQ",
+      "Pick your side,\nset the pace",
+      "Every series\nand league"
+    ],
+    "en-GB": [
+      "Live cricket,\nball by ball",
+      "Scorecards and\ncommentary, live",
+      "Bat and bowl\na Super Over",
+      "Read the next ball\nwith Cricket IQ",
+      "Pick your side,\nset the pace",
+      "Every series\nand league"
+    ],
+    "en-US": [
+      "Live cricket,\nball by ball",
+      "Scorecards and\ncommentary, live",
+      "Bat and bowl\na Super Over",
+      "Read the next ball\nwith Cricket IQ",
+      "Pick your side,\nset the pace",
+      "Every series\nand league"
+    ],
+    "es-ES": [
+      "Críquet en directo,\nbola a bola",
+      "Marcadores y\ncomentarios en directo",
+      "Batea y lanza\nun Super Over",
+      "Lee la próxima bola\ncon Cricket IQ",
+      "Elige tu equipo,\nmarca el ritmo",
+      "Todas las series\ny ligas"
+    ],
+    "es-MX": [
+      "Críquet en vivo,\nbola por bola",
+      "Marcadores y\ncomentarios en vivo",
+      "Batea y lanza\nen un Super Over",
+      "Anticipa la próxima\nbola con Cricket IQ",
+      "Escoge tu equipo,\ndefine el ritmo",
+      "Todas las series\ny ligas"
+    ],
+    "fi": [
+      "Krikettiä livenä,\npallo pallolta",
+      "Tulostaulut ja\nselostus livenä",
+      "Lyö ja heitä\nSuper Overissa",
+      "Lue seuraava pallo\nCricket IQ:lla",
+      "Valitse joukkue,\nsäädä tahti",
+      "Kaikki sarjat\nja liigat"
+    ],
+    "fr-CA": [
+      "Cricket en direct,\nlancer après lancer",
+      "Pointages en direct\net commentaires",
+      "Frappe et lance\nun Super Over",
+      "Lis le prochain lancer\navec Cricket IQ",
+      "Choisis ton équipe,\najuste la cadence",
+      "Toutes les séries\net les ligues"
+    ],
+    "fr-FR": [
+      "Cricket en direct,\nballe après balle",
+      "Scores détaillés\net commentaires live",
+      "Frappe et lance\nun Super Over",
+      "Lis la balle suivante\navec Cricket IQ",
+      "Choisis ton équipe,\nrègle le rythme",
+      "Toutes les séries\net ligues"
+    ],
+    "he": [
+      "קריקט בשידור חי,\nכדור אחר כדור",
+      "תוצאות מלאות\nופרשנות בזמן אמת",
+      "חבטו והגישו\nב-Super Over",
+      "קראו את הכדור הבא\nעם Cricket IQ",
+      "בחרו קבוצה,\nקבעו את הקצב",
+      "כל הסדרות\nוהליגות"
+    ],
+    "hi": [
+      "Live cricket,\nball by ball",
+      "Scorecards and\ncommentary, live",
+      "Bat and bowl\na Super Over",
+      "Read the next ball\nwith Cricket IQ",
+      "Pick your side,\nset the pace",
+      "Every series\nand league"
+    ],
+    "hr": [
+      "Kriket uživo,\nloptu po loptu",
+      "Rezultati i\nkomentari uživo",
+      "Udaraj i bacaj\nu Super Overu",
+      "Pročitaj sljedeću\nloptu uz Cricket IQ",
+      "Odaberi momčad,\nzadaj tempo",
+      "Sve serije\ni lige"
+    ],
+    "hu": [
+      "Élő krikett,\nlabdáról labdára",
+      "Eredmények és\nélő kommentár",
+      "Üss és dobj\negy Super Overben",
+      "Olvasd a következő\nlabdát: Cricket IQ",
+      "Válassz csapatot,\nállítsd a tempót",
+      "Minden sorozat\nés liga"
+    ],
+    "id": [
+      "Kriket langsung,\nbola demi bola",
+      "Kartu skor dan\nkomentar langsung",
+      "Pukul dan lempar\ndi Super Over",
+      "Baca bola berikutnya\ndengan Cricket IQ",
+      "Pilih timmu,\natur temponya",
+      "Semua seri\ndan liga"
+    ],
+    "it": [
+      "Cricket in diretta,\npalla dopo palla",
+      "Tabellini e commento\nin tempo reale",
+      "Batti e lancia\nin un Super Over",
+      "Leggi la prossima\npalla con Cricket IQ",
+      "Scegli la squadra,\nimposta il ritmo",
+      "Tutte le serie\ne le leghe"
+    ],
+    "ja": [
+      "クリケットをライブで\n1球ずつ追いかけよう",
+      "スコアカードも\n実況もリアルタイム",
+      "打って投げて\nSuper Overで勝負",
+      "次の1球を読もう\nCricket IQで",
+      "チームを選んで\nペースを決めよう",
+      "すべてのシリーズと\nリーグを網羅"
+    ],
+    "ko": [
+      "크리켓 라이브,\n공 하나하나까지",
+      "스코어카드와\n실시간 해설",
+      "치고 던지는\nSuper Over 승부",
+      "Cricket IQ로\n다음 공을 읽어보세요",
+      "팀을 고르고\n난이도를 선택하세요",
+      "모든 시리즈와\n리그를 한곳에"
+    ],
+    "ms": [
+      "Kriket langsung,\nbola demi bola",
+      "Kad skor dan\nulasan langsung",
+      "Pukul dan baling\ndalam Super Over",
+      "Baca bola seterusnya\ndengan Cricket IQ",
+      "Pilih pasukan anda,\ntetapkan rentak",
+      "Semua siri\ndan liga"
+    ],
+    "nl-NL": [
+      "Live cricket,\nbal voor bal",
+      "Scorekaarten en\nlive commentaar",
+      "Bat en bowl\nin een Super Over",
+      "Lees de volgende bal\nmet Cricket IQ",
+      "Kies je team,\nbepaal het tempo",
+      "Alle series\nen competities"
+    ],
+    "no": [
+      "Live cricket,\nball for ball",
+      "Scorekort og\nlive kommentarer",
+      "Slå og kast\ni en Super Over",
+      "Les neste ball\nmed Cricket IQ",
+      "Velg ditt lag,\nsett tempoet",
+      "Alle serier\nog ligaer"
+    ],
+    "pl": [
+      "Krykiet na żywo,\npiłka po piłce",
+      "Karty wyników\ni relacja na żywo",
+      "Odbijaj i rzucaj\nw trybie Super Over",
+      "Odczytaj kolejną\npiłkę z Cricket IQ",
+      "Wybierz drużynę,\nustal tempo",
+      "Wszystkie serie\ni ligi"
+    ],
+    "pt-BR": [
+      "Críquete ao vivo,\nbola a bola",
+      "Placar completo e\nnarração ao vivo",
+      "Rebata e arremesse\nem um Super Over",
+      "Leia a próxima bola\ncom o Cricket IQ",
+      "Escolha seu time,\ndefina o ritmo",
+      "Todas as séries\ne ligas"
+    ],
+    "pt-PT": [
+      "Críquete em direto,\nbola a bola",
+      "Marcador completo e\ncomentário em direto",
+      "Bate e lança\nnum Super Over",
+      "Lê a próxima bola\ncom o Cricket IQ",
+      "Escolhe a equipa,\ndefine o ritmo",
+      "Todas as séries\ne ligas"
+    ],
+    "ro": [
+      "Cricket în direct,\nminge cu minge",
+      "Tabele de scor și\ncomentarii live",
+      "Lovește și aruncă\nîntr-un Super Over",
+      "Citește următoarea\nminge cu Cricket IQ",
+      "Alege-ți echipa,\nsetează ritmul",
+      "Toate seriile\nși ligile"
+    ],
+    "ru": [
+      "Крикет онлайн,\nмяч за мячом",
+      "Счёт и комментарии\nв реальном времени",
+      "Отбивай и подавай\nв Super Over",
+      "Угадай следующий\nмяч с Cricket IQ",
+      "Выбери команду,\nзадай темп",
+      "Все серии\nи лиги"
+    ],
+    "sk": [
+      "Kriket naživo,\nlopta po lopte",
+      "Výsledky a komentár\nv priamom prenose",
+      "Odpaľuj a nadhadzuj\nv režime Super Over",
+      "Odhadni ďalšiu\nloptu s Cricket IQ",
+      "Vyber si tím,\nnastav tempo",
+      "Všetky série\na ligy"
+    ],
+    "sv": [
+      "Live cricket,\nboll för boll",
+      "Scorekort och\nlivekommentarer",
+      "Slå och kasta\ni en Super Over",
+      "Läs nästa boll\nmed Cricket IQ",
+      "Välj ditt lag,\nställ in tempot",
+      "Alla serier\noch ligor"
+    ],
+    "th": [
+      "คริกเก็ตสด\nทุกลูกทุกจังหวะ",
+      "สกอร์การ์ดและ\nบรรยายสด",
+      "ตีและโยน\nใน Super Over",
+      "อ่านลูกถัดไป\nด้วย Cricket IQ",
+      "เลือกฝั่งของคุณ\nกำหนดจังหวะเกม",
+      "ทุกซีรีส์\nและทุกลีก"
+    ],
+    "tr": [
+      "Canlı kriket,\nher top anında",
+      "Skor kartları ve\ncanlı anlatım",
+      "Super Over'da\nvur ve topu at",
+      "Sıradaki topu\nCricket IQ ile oku",
+      "Takımını seç,\ntemponu belirle",
+      "Tüm seriler\nve ligler"
+    ],
+    "uk": [
+      "Крикет наживо,\nм’яч за м’ячем",
+      "Рахунок і коментарі\nв реальному часі",
+      "Відбивай і подавай\nу Super Over",
+      "Вгадай наступний\nм’яч із Cricket IQ",
+      "Обери команду,\nзадай темп",
+      "Усі серії\nта ліги"
+    ],
+    "vi": [
+      "Cricket trực tiếp,\ntừng quả bóng",
+      "Bảng điểm và\nbình luận trực tiếp",
+      "Đánh bóng, ném bóng\ntrong Super Over",
+      "Đọc quả bóng kế tiếp\nvới Cricket IQ",
+      "Chọn đội của bạn,\nđặt nhịp độ",
+      "Mọi loạt trận\nvà giải đấu"
+    ],
+    "zh-Hans": [
+      "板球直播\n逐球实况",
+      "记分卡与\n实时解说",
+      "击球投球\n玩转 Super Over",
+      "用 Cricket IQ\n预判下一球",
+      "选择你的球队\n掌控比赛节奏",
+      "所有系列赛\n与联赛"
+    ],
+    "zh-Hant": [
+      "板球直播\n逐球即時更新",
+      "計分卡與\n即時解說",
+      "擊球投球\n挑戰 Super Over",
+      "用 Cricket IQ\n預判下一球",
+      "選擇你的球隊\n掌控比賽節奏",
+      "所有系列賽\n與聯賽"
+    ]
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "questions": {
+      ".read": "auth != null"
+    },
+    "questionStats": {
+      ".read": "auth != null",
+      "$qid": {
+        "$option": {
+          ".write": "(auth != null) && ($option.matches(/^o[0-3]$/)) && (root.child('questions').child($qid).exists()) && ((data.exists() && newData.val() == data.val() + 1) || (!data.exists() && newData.val() == 1))"
+        }
+      }
+    },
+    "dailyChallenges": {
+      ".read": "auth != null",
+      ".indexOn": [
+        "expiresAt"
+      ]
+    },
+    "live": {
+      ".read": "auth != null",
+      "matches": {
+        ".indexOn": [
+          "startTime"
+        ]
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "profile": {
+          ".write": "auth != null && auth.uid == $uid && newData.exists()",
+          ".validate": "newData.hasChildren(['username', 'countryCode', 'createdAt'])",
+          "username": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_]{3,20}$/)"
+          },
+          "countryCode": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && (newData.val() == data.val() || (!data.exists() && newData.val() == now))"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "wallet": {
+          ".write": "(auth != null && auth.uid == $uid) && (((!data.exists()) && (newData.child('coins').val() == 100) && (newData.child('xp').val() == 0) && (newData.child('unlockedLevel').val() == 1) && (newData.child('inventory/fiftyFifty').val() == 1) && (newData.child('inventory/dugoutPoll').val() == 1) && (newData.child('inventory/freeHit').val() == 1) && (newData.child('inventory/superSub').val() == 1) && (newData.child('stats/matchesPlayed').val() == 0) && (newData.child('stats/correctAnswers').val() == 0) && (newData.child('stats/bestStreak').val() == 0) && (newData.child('stats/totalScore').val() == 0) && (!newData.child('lastSession').exists()) && (!newData.child('lastPurchase').exists()) && (!newData.child('levelStars').exists())) || ((data.exists()) && (newData.child('lastSession').isString()) && (newData.child('lastSession').val() != data.child('lastSession').val()) && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('status').val() == 'completed') && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('completedAt').val() == now) && (newData.child('coins').val() == data.child('coins').val() + newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/coins').val()) && (newData.child('xp').val() == data.child('xp').val() + newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/xp').val()) && (newData.child('inventory/fiftyFifty').val() == data.child('inventory/fiftyFifty').val() - newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/lifelines/fiftyFifty').val()) && (newData.child('inventory/dugoutPoll').val() == data.child('inventory/dugoutPoll').val() - newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/lifelines/dugoutPoll').val()) && (newData.child('inventory/freeHit').val() == data.child('inventory/freeHit').val() - newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/lifelines/freeHit').val()) && (newData.child('inventory/superSub').val() == data.child('inventory/superSub').val() - newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/lifelines/superSub').val()) && (newData.child('stats/matchesPlayed').val() == data.child('stats/matchesPlayed').val() + 1) && (newData.child('stats/correctAnswers').val() == data.child('stats/correctAnswers').val() + newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/correct').val()) && (newData.child('stats/totalScore').val() == data.child('stats/totalScore').val() + newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/score').val()) && (((newData.child('stats/bestStreak').val() == data.child('stats/bestStreak').val()) && (data.child('stats/bestStreak').val() >= newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/bestStreak').val())) || ((newData.child('stats/bestStreak').val() == newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/bestStreak').val()) && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/bestStreak').val() > data.child('stats/bestStreak').val()))) && ((newData.child('unlockedLevel').val() == data.child('unlockedLevel').val()) || ((newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('mode').val() == 'career') && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('result/passed').val() == true) && (newData.child('unlockedLevel').val() == newData.parent().parent().parent().child('sessions').child($uid).child(newData.child('lastSession').val()).child('level').val() + 1) && (newData.child('unlockedLevel').val() > data.child('unlockedLevel').val()) && (newData.child('unlockedLevel').val() <= 50))) && (newData.child('lastPurchase/at').val() == data.child('lastPurchase/at').val())) || ((data.exists()) && (newData.child('lastSession').val() == data.child('lastSession').val()) && (newData.child('lastPurchase/at').val() == now) && (newData.child('lastPurchase/quantity').isNumber() && newData.child('lastPurchase/quantity').val() % 1 == 0) && (newData.child('lastPurchase/quantity').val() >= 1 && newData.child('lastPurchase/quantity').val() <= 10) && (newData.child('coins').val() >= 0) && (newData.child('xp').val() == data.child('xp').val()) && (newData.child('unlockedLevel').val() == data.child('unlockedLevel').val()) && (newData.child('stats/matchesPlayed').val() == data.child('stats/matchesPlayed').val()) && (newData.child('stats/correctAnswers').val() == data.child('stats/correctAnswers').val()) && (newData.child('stats/bestStreak').val() == data.child('stats/bestStreak').val()) && (newData.child('stats/totalScore').val() == data.child('stats/totalScore').val()) && (((newData.child('lastPurchase/type').val() == 'fiftyFifty') && (newData.child('coins').val() == data.child('coins').val() - 40 * newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/fiftyFifty').val() == data.child('inventory/fiftyFifty').val() + newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/dugoutPoll').val() == data.child('inventory/dugoutPoll').val()) && (newData.child('inventory/freeHit').val() == data.child('inventory/freeHit').val()) && (newData.child('inventory/superSub').val() == data.child('inventory/superSub').val())) || ((newData.child('lastPurchase/type').val() == 'dugoutPoll') && (newData.child('coins').val() == data.child('coins').val() - 30 * newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/dugoutPoll').val() == data.child('inventory/dugoutPoll').val() + newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/fiftyFifty').val() == data.child('inventory/fiftyFifty').val()) && (newData.child('inventory/freeHit').val() == data.child('inventory/freeHit').val()) && (newData.child('inventory/superSub').val() == data.child('inventory/superSub').val())) || ((newData.child('lastPurchase/type').val() == 'freeHit') && (newData.child('coins').val() == data.child('coins').val() - 50 * newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/freeHit').val() == data.child('inventory/freeHit').val() + newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/fiftyFifty').val() == data.child('inventory/fiftyFifty').val()) && (newData.child('inventory/dugoutPoll').val() == data.child('inventory/dugoutPoll').val()) && (newData.child('inventory/superSub').val() == data.child('inventory/superSub').val())) || ((newData.child('lastPurchase/type').val() == 'superSub') && (newData.child('coins').val() == data.child('coins').val() - 60 * newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/superSub').val() == data.child('inventory/superSub').val() + newData.child('lastPurchase/quantity').val()) && (newData.child('inventory/fiftyFifty').val() == data.child('inventory/fiftyFifty').val()) && (newData.child('inventory/dugoutPoll').val() == data.child('inventory/dugoutPoll').val()) && (newData.child('inventory/freeHit').val() == data.child('inventory/freeHit').val())))))",
+          ".validate": "newData.hasChildren(['coins', 'xp', 'unlockedLevel', 'inventory', 'stats'])",
+          "coins": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+          },
+          "xp": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+          },
+          "unlockedLevel": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() >= 1 && newData.val() <= 50"
+          },
+          "inventory": {
+            "fiftyFifty": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "dugoutPoll": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "freeHit": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "superSub": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "stats": {
+            "matchesPlayed": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "correctAnswers": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "bestStreak": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "totalScore": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "levelStars": {
+            "$key": {
+              ".validate": "($key.matches(/^L[0-9]{1,2}$/)) && ((newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 1 && newData.val() <= 3) && ((newData.val() == data.val()) || ((newData.parent().parent().child('lastSession').isString()) && (newData.parent().parent().parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().child('lastSession').val()).child('completedAt').val() == now) && (newData.parent().parent().parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().child('lastSession').val()).child('mode').val() == 'career') && ($key == 'L' + newData.parent().parent().parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().child('lastSession').val()).child('level').val()) && (newData.val() == newData.parent().parent().parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().child('lastSession').val()).child('result/stars').val()) && (!data.exists() || newData.val() > data.val()))))"
+            }
+          },
+          "lastSession": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "lastPurchase": {
+            ".validate": "newData.hasChildren(['type', 'quantity', 'at'])",
+            "type": {
+              ".validate": "newData.isString() && newData.val().matches(/^(fiftyFifty|dugoutPoll|freeHit|superSub)$/)"
+            },
+            "quantity": {
+              ".validate": "newData.isNumber()"
+            },
+            "at": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "boards": {
+          "$boardId": {
+            ".write": "auth != null && auth.uid == $uid",
+            ".validate": "newData.val() == true && $boardId.matches(/^(S[0-9]{4}-[0-9]{2}_([A-Z]{2}|GLOBAL)|W[0-9]{4}-[0-9]{2}_GLOBAL)$/)"
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "sessions": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "$sid": {
+          ".write": "(auth != null && auth.uid == $uid) && (((!data.exists()) && (newData.child('status').val() == 'active') && (newData.child('startedAt').val() == now) && (!newData.child('completedAt').exists()) && (!newData.child('result').exists()) && (!newData.child('balls').exists()) && ((newData.child('mode').val() != 'career') || ((newData.child('level').isNumber() && newData.child('level').val() % 1 == 0) && (root.child('users').child($uid).child('wallet/unlockedLevel').isNumber()) && (newData.child('level').val() <= root.child('users').child($uid).child('wallet/unlockedLevel').val()))) && ((newData.child('mode').val() != 'livePulse') || (newData.child('challengeId').isString()))) || ((data.exists()) && (data.child('status').val() == 'active') && (newData.child('status').val() == 'completed') && (newData.child('completedAt').val() == now) && (newData.child('mode').val() == data.child('mode').val()) && (newData.child('level').val() == data.child('level').val()) && (newData.child('challengeId').val() == data.child('challengeId').val()) && (newData.child('startedAt').val() == data.child('startedAt').val()) && (newData.child('result').hasChildren(['score', 'correct', 'ballsFaced', 'wicketsLost', 'bestStreak', 'stars', 'passed', 'coins', 'xp', 'lifelines'])) && (newData.child('result/lifelines').hasChildren(['fiftyFifty', 'dugoutPoll', 'freeHit', 'superSub'])) && (newData.child('result/correct').val() <= newData.child('result/ballsFaced').val()) && (newData.child('result/bestStreak').val() <= newData.child('result/correct').val()) && (newData.child('result/xp').val() * 10 <= newData.child('result/score').val() && newData.child('result/xp').val() * 10 > newData.child('result/score').val() - 10) && (newData.child('result/lifelines/fiftyFifty').val() + newData.child('result/lifelines/dugoutPoll').val() + newData.child('result/lifelines/freeHit').val() + newData.child('result/lifelines/superSub').val() <= 3) && (now - data.child('startedAt').val() >= newData.child('result/ballsFaced').val() * 700) && (((data.child('mode').val() == 'career') && (newData.child('result/ballsFaced').val() <= 6) && (newData.child('result/wicketsLost').val() <= 3) && (newData.child('result/score').val() <= newData.child('result/correct').val() * 1000) && ((((newData.child('result/correct').val() >= 4) && (newData.child('result/passed').val() == true) && (newData.child('result/stars').val() == newData.child('result/correct').val() - 3)) || ((newData.child('result/correct').val() < 4) && (newData.child('result/passed').val() == false) && (newData.child('result/stars').val() == 0))) && (((newData.child('result/correct').val() < 4) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5)) || ((newData.child('result/correct').val() >= 4) && (root.child('users').child($uid).child('wallet/levelStars').child('L' + data.child('level').val()).exists()) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5 + 20)) || ((newData.child('result/correct').val() >= 4) && (!root.child('users').child($uid).child('wallet/levelStars').child('L' + data.child('level').val()).exists()) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5 + 70))))) || ((data.child('mode').val() == 'superOver') && (newData.child('result/ballsFaced').val() <= 80) && (newData.child('result/wicketsLost').val() <= 0) && (newData.child('result/score').val() <= newData.child('result/correct').val() * 1200) && ((newData.child('result/passed').val() == true) && (newData.child('result/stars').val() == 0) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5))) || ((data.child('mode').val() == 'testMatch') && (newData.child('result/ballsFaced').val() <= 200) && (newData.child('result/wicketsLost').val() <= 3) && (newData.child('result/score').val() <= newData.child('result/correct').val() * 2000) && ((newData.child('result/passed').val() == true) && (newData.child('result/stars').val() == 0) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5))) || ((data.child('mode').val() == 'livePulse') && (newData.child('result/ballsFaced').val() <= 10) && (newData.child('result/wicketsLost').val() <= 0) && (newData.child('result/score').val() <= newData.child('result/correct').val() * 2000) && ((newData.child('result/passed').val() == true) && (newData.child('result/stars').val() == 0) && (newData.child('result/coins').val() == newData.child('result/correct').val() * 5))))))",
+          ".validate": "$sid.length <= 64 && newData.hasChildren(['mode', 'status', 'startedAt'])",
+          "mode": {
+            ".validate": "newData.isString() && newData.val().matches(/^(career|superOver|testMatch|livePulse)$/)"
+          },
+          "level": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() >= 1 && newData.val() <= 50"
+          },
+          "challengeId": {
+            ".validate": "newData.isString() && newData.val().length <= 64"
+          },
+          "status": {
+            ".validate": "newData.val() == 'active' || newData.val() == 'completed'"
+          },
+          "startedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "completedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "result": {
+            "score": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "correct": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "ballsFaced": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "wicketsLost": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "bestStreak": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "stars": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "coins": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "xp": {
+              ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+            },
+            "passed": {
+              ".validate": "newData.isBoolean()"
+            },
+            "lifelines": {
+              "fiftyFifty": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+              },
+              "dugoutPoll": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+              },
+              "freeHit": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+              },
+              "superSub": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+              },
+              "$other": {
+                ".validate": false
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "balls": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['q', 's'])",
+              "q": {
+                ".validate": "newData.isString() && newData.val().length <= 64"
+              },
+              "a": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 3"
+              },
+              "s": {
+                ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= 15"
+              },
+              "l": {
+                "fiftyFifty": {
+                  ".validate": "newData.val() == true"
+                },
+                "dugoutPoll": {
+                  ".validate": "newData.val() == true"
+                },
+                "freeHit": {
+                  ".validate": "newData.val() == true"
+                },
+                "superSub": {
+                  ".validate": "newData.val() == true"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "leaderboards": {
+      "$boardId": {
+        ".read": "auth != null",
+        ".indexOn": [
+          "score"
+        ],
+        "$uid": {
+          ".write": "(auth != null && auth.uid == $uid) && ((!newData.exists()) || (($boardId.matches(/^(S[0-9]{4}-[0-9]{2}_([A-Z]{2}|GLOBAL)|W[0-9]{4}-[0-9]{2}_GLOBAL)$/)) && (newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').isString()) && (newData.child('lastSession').val() == newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').val()) && (newData.child('lastSession').val() != data.child('lastSession').val()) && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').val()).child('completedAt').val() == now) && (newData.parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').val()).child('result/score').isNumber()) && (((data.child('score').exists()) && (newData.child('score').val() == data.child('score').val() + newData.parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').val()).child('result/score').val())) || ((!data.child('score').exists()) && (newData.child('score').val() == newData.parent().parent().parent().child('sessions').child($uid).child(newData.parent().parent().parent().child('users').child($uid).child('wallet/lastSession').val()).child('result/score').val()))) && (newData.child('username').isString() && newData.child('countryCode').isString()) && (newData.child('username').val() == newData.parent().parent().parent().child('users').child($uid).child('profile/username').val()) && (newData.child('countryCode').val() == newData.parent().parent().parent().child('users').child($uid).child('profile/countryCode').val()) && (newData.child('updatedAt').val() == now) && (($boardId.endsWith('_GLOBAL')) || ($boardId.endsWith('_' + newData.child('countryCode').val())))))",
+          ".validate": "newData.hasChildren(['username', 'countryCode', 'score', 'lastSession', 'updatedAt'])",
+          "username": {
+            ".validate": "newData.isString()"
+          },
+          "countryCode": {
+            ".validate": "newData.isString()"
+          },
+          "score": {
+            ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0"
+          },
+          "lastSession": {
+            ".validate": "newData.isString()"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    }
+  }
+}

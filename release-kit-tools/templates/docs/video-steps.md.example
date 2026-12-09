@@ -1,0 +1,38 @@
+# NeVa Space: video steps (max 1 minute)
+
+Record with the **Debug** folder only. The demo traveller (23 countries, 2015–2026) loads by itself and the introduction is skipped, so there's nothing to set up in the app.
+
+## Setup (about 5 minutes, once)
+
+1. Open `Debug/Novaglobe.xcodeproj` in Xcode 26 or later. Wait for the Swift packages to finish downloading.
+2. Top bar: pick the **NeVa Space Demo traveller** scheme and an **iPhone 17 Pro Max** simulator (6.9", the App Store size).
+3. Press **Run** (⌘R). At launch, tap **Continue** on the privacy page and **Allow** on the tracking prompt.
+4. In the simulator, long-press the Home Screen → **+** → **NeVa Space**. Add the medium **My world** widget. Go back to the app.
+5. Simulator menu **Features → Toggle Appearance** if you want dark mode. Keep one look for the whole video.
+
+## Record
+
+- Simulator: **File → Record Screen** (⌥⌘R) to start, the same again to stop. It saves an `.mov` to the Desktop.
+- Record each shot as its own clip, then join them in any editor. Tap slowly and pause 1 second after each change.
+- Drag on the globe to spin it; pinch to zoom.
+
+## Shot list (60 s)
+
+| Time | Scheme | Shot | Caption |
+|---|---|---|---|
+| 0–6 s | Demo traveller | Home: the inked globe turning, then drag to spin it | Every country you've been to |
+| 6–18 s | Demo traveller | Tap **Replay**. Let it run through the years; tap **Close Replay** (×) after 2022 | Replay your travels, year by year |
+| 18–26 s | Demo traveller | Tap an empty country on the globe (e.g. in Africa), tap **Mark as visited**. It lifts and the count goes up | Tap a country to pin it |
+| 26–38 s | Demo traveller | Tap **+**, **Choose a country**, type `Peru`, pick **Peru**, type `Cusco` as the city, tap **Save**, confirm | Keep dates, notes and photos |
+| 38–44 s | Demo traveller | Tap **List**, scroll slowly, tap **Done** | Every country and territory |
+| 44–52 s | Demo traveller | Tap **Share**: hold on the poster, tap **Done** | Share your world as a poster |
+| 52–56 s | Demo traveller | Go to the Home Screen and show the widget | Your globe on the Home Screen |
+| 56–60 s | Demo traveller | Back to the app, the globe | NeVa Space |
+
+Optional onboarding shot: the **NeVa Space Fresh start** scheme opens on the introduction with an empty globe (tap **Next**, **Next**, **Start my globe**). It keeps nothing, so switch back to **NeVa Space Demo traveller** and press Run again afterwards.
+
+## Export
+
+- Promo video: 60 s max, 1080×1920 or the simulator's native size, H.264 `.mp4`.
+- App Store app preview: use 0–26 s (it must be 15–30 s) at 886×1920 (6.9" portrait), with no device frame and no music rights issues.
+- Show only real app screens; captions go above or below them.

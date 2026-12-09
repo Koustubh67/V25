@@ -1,0 +1,99 @@
+{
+  "_comment": "Constructed sample of GET https://api.cricapi.com/v1/currentMatches?apikey=…&offset=0 using the field names verified from a real CricketData.org response (data[].{id,name,matchType,status,venue,date,dateTimeGMT,teams,teamInfo,score[{r,w,o,inning}],series_id,fantasyEnabled,bbbEnabled,hasSquad,matchStarted,matchEnded}, info.{hitsToday,hitsUsed,hitsLimit,credits,server,queryTime,s,cache}). Values are illustrative, not a real capture.",
+  "apikey": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+  "data": [
+    {
+      "id": "7c1e2a90-1111-4c5e-9b0a-ind000pak001",
+      "name": "India vs Pakistan, 4th Match, Group A, Asia Cup 2026",
+      "matchType": "t20",
+      "status": "India need 34 runs in 22 balls",
+      "venue": "Dubai International Cricket Stadium, Dubai",
+      "date": "2026-12-07",
+      "dateTimeGMT": "2026-12-07T14:00:00",
+      "teams": ["India", "Pakistan"],
+      "teamInfo": [
+        { "name": "India", "shortname": "IND", "img": "https://h.cricapi.com/img/icon512.png" },
+        { "name": "Pakistan", "shortname": "PAK", "img": "https://h.cricapi.com/img/icon512.png" }
+      ],
+      "score": [
+        { "r": 172, "w": 6, "o": 20, "inning": "Pakistan Inning 1" },
+        { "r": 139, "w": 4, "o": 16.2, "inning": "India Inning 1" }
+      ],
+      "series_id": "a1b2c3d4-0000-4000-8000-asiacup2026",
+      "fantasyEnabled": true,
+      "bbbEnabled": true,
+      "hasSquad": true,
+      "matchStarted": true,
+      "matchEnded": false
+    },
+    {
+      "id": "3f9b8c71-2222-4d6e-8c1b-aus000eng002",
+      "name": "Australia vs England, 2nd Test, The Ashes 2026-27",
+      "matchType": "test",
+      "status": "Australia won by 112 runs",
+      "venue": "Adelaide Oval, Adelaide",
+      "date": "2026-12-03",
+      "dateTimeGMT": "2026-12-03T03:30:00",
+      "teams": ["Australia", "England"],
+      "teamInfo": [
+        { "name": "Australia", "shortname": "AUS", "img": "https://h.cricapi.com/img/icon512.png" },
+        { "name": "England", "shortname": "ENG", "img": "https://h.cricapi.com/img/icon512.png" }
+      ],
+      "score": [
+        { "r": 371, "w": 10, "o": 102.4, "inning": "Australia Inning 1" },
+        { "r": 286, "w": 10, "o": 87.1, "inning": "England Inning 1" },
+        { "r": 349, "w": 6, "o": 80, "inning": "Australia Inning 2" },
+        { "r": 322, "w": 10, "o": 95.3, "inning": "England Inning 2" }
+      ],
+      "series_id": "b2c3d4e5-0000-4000-8000-ashes202627",
+      "fantasyEnabled": false,
+      "bbbEnabled": false,
+      "hasSquad": true,
+      "matchStarted": true,
+      "matchEnded": true
+    },
+    {
+      "id": "9a0d1e22-3333-4f70-9d2c-nz0000sl0003",
+      "name": "New Zealand vs Sri Lanka, 1st ODI, Sri Lanka tour of New Zealand",
+      "matchType": "odi",
+      "status": "Match not started",
+      "venue": "Eden Park, Auckland",
+      "date": "2026-12-08",
+      "dateTimeGMT": "2026-12-08T01:00:00",
+      "teams": ["New Zealand", "Sri Lanka"],
+      "teamInfo": [
+        { "name": "New Zealand", "shortname": "NZ", "img": "https://h.cricapi.com/img/icon512.png" },
+        { "name": "Sri Lanka", "shortname": "SL", "img": "https://h.cricapi.com/img/icon512.png" }
+      ],
+      "score": [],
+      "series_id": "c3d4e5f6-0000-4000-8000-slnz2026",
+      "fantasyEnabled": false,
+      "bbbEnabled": false,
+      "hasSquad": false,
+      "matchStarted": false,
+      "matchEnded": false
+    },
+    {
+      "id": "5e6f7a83-4444-4a81-8e3d-mdx000nhnt04",
+      "name": "Middlesex vs Northamptonshire, County Championship Division Two",
+      "matchType": "",
+      "status": "Stumps - Day 1: Northamptonshire trail by 152 runs",
+      "venue": "Lord's, London",
+      "date": "2026-12-07",
+      "dateTimeGMT": "2026-12-07T10:30:00",
+      "teams": ["Middlesex", "Northamptonshire"],
+      "score": [
+        { "r": 255, "w": 10, "o": 54.5, "inning": "Middlesex,Northamptonshire Inning 1" },
+        { "r": 103, "w": 4, "o": 37, "inning": "Northamptonshire Inning 1" }
+      ],
+      "series_id": "d4e5f6a7-0000-4000-8000-county2026",
+      "fantasyEnabled": false,
+      "bbbEnabled": false,
+      "hasSquad": false,
+      "matchStarted": true,
+      "matchEnded": false
+    }
+  ],
+  "status": "success",
+  "info": { "hitsToday": 12, "hitsUsed": 1, "hitsLimit": 100, "credits": 0, "server": 6, "offsetRows": 0, "totalRows": 4, "queryTime": 9.5071, "s": 0, "cache": 0 }
+}

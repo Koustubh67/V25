@@ -1,0 +1,59 @@
+1. HOW TO SEE THE APP'S CORE FEATURE IN 2 MINUTES
+
+No account, sign-in, demo credentials or permissions are needed. The
+app needs an internet connection for live scores.
+
+1. Launch. On the first launch the app creates an anonymous player
+   account by itself ("Getting the ground ready…"). Google's consent
+   form appears where the law requires it (e.g. EEA/UK).
+2. Swipe through the introduction (or tap "Skip"), tap the teams you
+   follow, then tap "Let's go".
+3. Home ("Today"): tap the live scoreboard at the top to open the
+   match centre (Info, Live, Scorecard, Commentary). On a live match
+   the Live tab has Cricket IQ: tap "Dot", "1–3", "Four", "Six" or
+   "Wicket" to read the next ball. Which matches are live depends on
+   the real cricket calendar; the "Matches" tab lists Live, Upcoming,
+   Results and Series.
+4. The game: tap the "Play" tab, choose "Your side", "Opposition" and
+   a pace, then tap "Play a Super Over". Tap "Heads" or "Tails", then
+   "Start match" (or "Bat first" / "Bowl first" if you win the toss).
+   Batting: slide left or right onto the ball's mark, then swipe up to
+   drive or at an angle to loft (or tap "DRIVE" / "LOFT"). Bowling:
+   choose a length (e.g. "Yorker") and a line, then tap "BOWL" with
+   the needle in the green. At the end: "Play again", "Share", "Done".
+5. "Profile": "Edit profile" (username and country), "My teams",
+   haptics and sounds, "Replay the intro", and "Delete account" →
+   "Delete permanently", which deletes the account and its data from
+   our servers and starts afresh.
+
+2. FUNCTION AND TARGET AUDIENCE
+
+For cricket fans. The app shows live scores, scorecards, commentary
+and series for the teams the user follows, and has a short cricket
+game (bat and bowl a Super Over, or chase a live target) and Cricket
+IQ, where the user guesses the next ball of a live match for fun.
+Cricket IQ has no stakes: no betting, no odds, no prizes, no money.
+
+3. EXTERNAL SERVICES
+
+- Firebase Authentication (Google): an anonymous account, created
+  automatically. No email, password or personal details.
+- Firebase Realtime Database (Google): the player's profile (random
+  username, chosen country) and game data; live score updates.
+- Firebase Remote Config (Google): launch settings.
+- Firebase Crashlytics (Google): crash reports.
+- Google AdMob and the Google User Messaging Platform: banner ads on
+  Home and after a game, and the consent form.
+- Public cricket score feeds, read-only, for fixtures, live scores,
+  scorecards and commentary.
+No tracking, no location access, no camera or photos, no contacts.
+
+4. REGIONAL DIFFERENCES
+
+Google's consent form, and "Ad privacy choices" in Profile, appear
+only where required (e.g. EEA/UK). The teams selected by default
+follow the device's region. The features are the same everywhere.
+
+5. IN-APP PURCHASE
+
+None. The app is free. There is no real money anywhere in the app.
