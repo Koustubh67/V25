@@ -7,6 +7,8 @@ import WebKit
 struct LaunchPageView: View {
     @Environment(AppContainer.self) private var container
     let page: LaunchPage
+    /// Called when the page has finished loading or failed, so the splash can wait for it.
+    var onReady: () -> Void = {}
 
     @State private var loading = true
     @State private var failed = false
@@ -27,11 +29,14 @@ struct LaunchPageView: View {
                         loading = isLoading
                         if isLoading {
                             failed = false
+                        } else {
+                            onReady()
                         }
                     },
                     onFailure: {
                         loading = false
                         failed = true
+                        onReady()
                     }
                 )
                 .opacity(failed ? 0 : 1)

@@ -3,8 +3,9 @@ import SwiftUI
 
 @main
 struct LofomatixApp: App {
-    @State private var container: AppContainer
-    @State private var session: SessionViewModel
+    /// Built just after the first frame (see `setUp()`), so iOS's launch screen hands over to the splash sooner.
+    @State private var container: AppContainer?
+    @State private var session: SessionViewModel?
     @State private var coordinator = AppCoordinator()
 
     init() {
@@ -20,30 +21,47 @@ struct LofomatixApp: App {
         if AppConfig.showOnboarding {
             UserDefaults.standard.removeObject(forKey: OnboardingViewModel.completedKey)
         }
-        // Firebase is configured inside `AppContainer.live()`, before any service touches it.
-        let container = AppConfig.useMockServices
-            ? AppContainer.mock(signedIn: AppConfig.mockSignedIn)
-            : AppContainer.live()
-        _container = State(initialValue: container)
-        _session = State(initialValue: SessionViewModel(auth: container.auth, users: container.users))
     }
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environment(container)
-                .environment(session)
-                .environment(coordinator)
-                .preferredColorScheme(.light)
-                .tint(Theme.primary)
-                .onOpenURL { url in
-                    if GIDSignIn.sharedInstance.handle(url) { return }
-                    coordinator.handle(url)
+            Group {
+                if let container, let session {
+                    RootView()
+                        .environment(container)
+                        .environment(session)
+                        .task {
+                            session.start()
+                        }
+                } else {
+                    // The same splash RootView opens with (its ball turns in step), so the hand-over doesn't show.
+                    SplashView()
+                        .task { await setUp() }
                 }
-                .task {
-                    session.start()
-                }
+            }
+            .environment(coordinator)
+            .preferredColorScheme(.light)
+            .tint(Theme.primary)
+            .onOpenURL { url in
+                if GIDSignIn.sharedInstance.handle(url) { return }
+                coordinator.handle(url)
+            }
         }
+    }
+
+    /// iOS keeps its launch screen up until the app's first frame, so the first frame is the splash alone and the setup
+    /// (Firebase, the services, then RootView's first render) runs under it. The splash ball is a Core Animation spin,
+    /// so it keeps turning while that work holds the main thread.
+    private func setUp() async {
+        guard container == nil else { return }
+        // A short pause lets the splash frame reach the screen first.
+        try? await Task.sleep(for: .milliseconds(50))
+        // Firebase is configured inside `AppContainer.live()`, before any service touches it.
+        let container = AppConfig.useMockServices
+            ? AppContainer.mock(signedIn: AppConfig.mockSignedIn)
+            : AppContainer.live()
+        session = SessionViewModel(auth: container.auth, users: container.users)
+        self.container = container
     }
 }
 

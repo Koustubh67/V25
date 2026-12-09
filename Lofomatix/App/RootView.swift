@@ -8,8 +8,11 @@ struct RootView: View {
     @Environment(AppCoordinator.self) private var coordinator
     /// Cleared by Profile → "Replay the intro", which brings the intro back.
     @AppStorage(OnboardingViewModel.completedKey) private var onboardingDone = false
-    /// The opening splash (app mark) stays up for 2.5 s, or until the launch page answer is in if that takes longer.
+    /// The opening splash (app mark) stays up for 2.5 s, or until the launch page answer is in (and the page has
+    /// loaded) if that takes longer.
     @State private var splashDone = false
+    /// The launch page has finished its first load (or failed).
+    @State private var pageReady = false
 
     var body: some View {
         ZStack {
@@ -35,10 +38,10 @@ struct RootView: View {
                 }
             }
 
-            // The launch announcement page (PLAN.md §P.22): after the splash, before the intro. Continue is always
-            // there, and the sign-in carries on underneath.
-            if splashDone, let page = container.launchPages.page {
-                LaunchPageView(page: page)
+            // The launch announcement page (PLAN.md §P.22): after the splash, before the intro. It loads under the
+            // splash, so the splash fades straight into it; the sign-in carries on underneath.
+            if let page = container.launchPages.page {
+                LaunchPageView(page: page) { pageReady = true }
                     .transition(.move(edge: .bottom))
                     .zIndex(1)
             }
@@ -60,6 +63,13 @@ struct RootView: View {
             let shown = start.duration(to: clock.now)
             if shown < .milliseconds(2500) {
                 try? await Task.sleep(for: .milliseconds(2500) - shown)
+            }
+            // With a launch page, the splash also stays until the page has loaded (at most 5 s more).
+            if container.launchPages.page != nil {
+                let limit = clock.now + .seconds(5)
+                while !pageReady, clock.now < limit {
+                    try? await Task.sleep(for: .milliseconds(100))
+                }
             }
             splashDone = true
         }
