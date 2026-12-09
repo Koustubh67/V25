@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+
+# Node
+node_modules/
+*-debug.log
+
+# Secrets (Config/Secrets.example.xcconfig is the template to copy)
+Secrets.xcconfig
