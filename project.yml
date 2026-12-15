@@ -76,8 +76,10 @@ targets:
         ADMOB_BANNER_UNIT_ID: "ca-app-pub-3311997992783113/2691823452"
         # Google's install guide for the ads SDK asks for -ObjC.
         OTHER_LDFLAGS: ["$(inherited)", "-ObjC"]
-        # Replace with REVERSED_CLIENT_ID from GoogleService-Info.plist once Google sign-in is enabled in Firebase.
-        GOOGLE_REVERSED_CLIENT_ID: com.googleusercontent.apps.REPLACE_ME
+        # old: GOOGLE_REVERSED_CLIENT_ID: com.googleusercontent.apps.REPLACE_ME
+        # Removed: App Store Connect rejects the placeholder URL scheme (an underscore isn't allowed), and Google
+        # sign-in isn't set up (no CLIENT_ID in GoogleService-Info.plist). To turn it on, put the plist's
+        # REVERSED_CLIENT_ID here and add the google-sign-in URL type back under CFBundleURLTypes below.
     info:
       path: Lofomatix/Resources/Info.plist
       properties:
@@ -152,9 +154,9 @@ targets:
           - SKAdNetworkIdentifier: 97r2b46745.skadnetwork
           - SKAdNetworkIdentifier: 3qcr597p9d.skadnetwork
         CFBundleURLTypes:
-          - CFBundleURLName: google-sign-in
-            CFBundleURLSchemes:
-              - $(GOOGLE_REVERSED_CLIENT_ID)
+          # old: - CFBundleURLName: google-sign-in
+          #        CFBundleURLSchemes:
+          #          - $(GOOGLE_REVERSED_CLIENT_ID)
           - CFBundleURLName: deep-links
             CFBundleURLSchemes:
               - lofomatix

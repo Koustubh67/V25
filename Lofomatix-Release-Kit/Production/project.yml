@@ -35,9 +35,6 @@
           "UIColorName": "LaunchBackground"
         "CFBundleShortVersionString": "$(MARKETING_VERSION)"
         "CFBundleURLTypes":
-          - "CFBundleURLSchemes":
-              - "$(GOOGLE_REVERSED_CLIENT_ID)"
-            "CFBundleURLName": "google-sign-in"
           - "CFBundleURLName": "deep-links"
             "CFBundleURLSchemes":
               - "lofomatix"
@@ -106,7 +103,6 @@
     "settings":
       "base":
         "PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_ID)"
-        "GOOGLE_REVERSED_CLIENT_ID": "com.googleusercontent.apps.REPLACE_ME"
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor"
         "TARGETED_DEVICE_FAMILY": "1"
         "OTHER_LDFLAGS":
